@@ -2,9 +2,9 @@ github_users:
   - NoB0
 
 github_repos:
-  - huggingface/transformers
-  - iai-group/MovieBot
-  - iai-group/DialogueKit
   - iai-group/UserSimCRS
+  - iai-group/DialogueKit
+  - iai-group/MovieBot
+  - huggingface/transformers
   - iai-group/dagfinn
   

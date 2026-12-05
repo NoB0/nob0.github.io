@@ -1,14 +1,30 @@
-{% assign repo_url =  include.repository | split: '/' %}
+{% assign repo_url = include.repository | split: '/' %}
 
-{% if site.data.repositories.github_users contains repo_url.first %}
-  {% assign show_owner = false %}
-{% else %}
-  {% assign show_owner = true %}
-{% endif %}
-
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.repository }}">
-    <img class="repo-img-light w-100" alt="{{ include.repository }}" src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_light }}&show_owner={{ show_owner }}">
-    <img class="repo-img-dark w-100" alt="{{ include.repository }}" src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_dark }}&show_owner={{ show_owner }}">
+<div class="repo p-2">
+  <a href="https://github.com/{{ include.repository }}" style="text-decoration: none; color: inherit;">
+    <div
+      style="border: 1px solid var(--global-border-color); border-radius: 6px; padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease;">
+      <div>
+        <h5 style="margin: 0 0 8px 0; font-weight: 600; white-space: nowrap; font-size: 0.95rem;">
+          <i class="fab fa-github"></i> {{ repo_url[1] }}
+        </h5>
+        <p style="margin: 0; font-size: 0.85rem; color: var(--global-text-color); opacity: 0.8; white-space: nowrap;">
+          {% if repo_url.first != site.github_username %}
+          {{ repo_url[0] }} /
+          {% endif %}
+          {{ repo_url[1] }}
+        </p>
+      </div>
+      <div style="margin-top: 8px;">
+        <small style="color: var(--global-text-color); opacity: 0.6;">View on GitHub →</small>
+      </div>
+    </div>
   </a>
 </div>
+
+<style>
+  .repo a:hover div {
+    border-color: var(--global-accent-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+</style>
